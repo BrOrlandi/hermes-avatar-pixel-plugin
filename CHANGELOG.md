@@ -4,6 +4,8 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-19
+
 ### Removed
 
 - The plugin no longer binds the profile's secret scope around its calls; it stays within Hermes's public plugin surface, as the plugin catalog requires. Known limitation until [hermes-agent#135369](https://github.com/NousResearch/hermes-agent/pull/135369) lands: on a `hermes serve` that hosts several profiles, Desktop's Edit profile → Generate shows "No image model available" ([#135368](https://github.com/NousResearch/hermes-agent/issues/135368)). Single-profile setups and chat turns keep working.
@@ -36,6 +38,7 @@ First public release.
 
 - Generate tab no longer says "No image model available" on gateways that serve several profiles: the plugin binds the profile's secret scope before reading the image backend's credentials.
 
-[Unreleased]: https://github.com/BrOrlandi/hermes-avatar-pixel-plugin/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/BrOrlandi/hermes-avatar-pixel-plugin/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/BrOrlandi/hermes-avatar-pixel-plugin/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/BrOrlandi/hermes-avatar-pixel-plugin/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/BrOrlandi/hermes-avatar-pixel-plugin/releases/tag/v1.0.0

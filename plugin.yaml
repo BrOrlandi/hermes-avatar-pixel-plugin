@@ -1,7 +1,7 @@
 name: avatar-pixel
 label: Avatar Pixel
 kind: backend
-version: 1.0.1
+version: 1.0.2
 author: Bruno Orlandi
 license: MIT
 requires_hermes: ">=0.22.5"
