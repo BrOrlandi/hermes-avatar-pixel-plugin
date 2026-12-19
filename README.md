@@ -63,7 +63,7 @@ hermes gateway restart
 
 Requires an image backend that accepts reference images: `openai-codex` (gpt-image-2) works with a ChatGPT login and no API key (`hermes auth add openai-codex`). Pick another with `AVATAR_PIXEL_DELEGATE`, and set the default mode with `AVATAR_PIXEL_MODE=icon|robot`.
 
-On a gateway that serves several profiles, the Desktop's image RPC runs without a profile secret scope, so Hermes refuses to read the Codex credential and every image backend looks unavailable. The plugin binds the current profile's scope around its calls, which also fixes the Generate tab for that case.
+Known limitation: on a `hermes serve` that hosts several profiles, the Desktop's image RPC runs without a profile secret scope ([hermes-agent#135368](https://github.com/NousResearch/hermes-agent/issues/135368)), so Hermes refuses to read the Codex credential and Edit profile → Generate shows "No image model available". Single-profile setups and chat turns (`image_generate`, `agent_avatar`) are not affected. It goes away without a plugin update once [#135369](https://github.com/NousResearch/hermes-agent/pull/135369) lands.
 
 ## Using it
 
@@ -120,7 +120,7 @@ Fix the subject, reference images or a hand-made avatar per profile in `<hermes 
 - **Network:** none of its own. Drawings go through the delegate image backend you configured (with `openai-codex`, OpenAI's image API under your ChatGPT login), with the three style sprites and any catalog reference images attached.
 - **Files read:** `profile.yaml` of the profile being drawn (name and description), the optional catalog and its reference images.
 - **Files written:** generated PNGs in Hermes's image cache. Only `agent_avatar` with `apply=true` writes outside it: the profile's `assets/avatar.png` and `profile.yaml` (`ui_meta.hermes-bots`), keeping the previous files as `.bak-avatar-<timestamp>`.
-- **Credentials:** never read directly. On a gateway serving several profiles the Desktop's `image.generate` RPC runs without a profile secret scope ([hermes-agent#135368](https://github.com/NousResearch/hermes-agent/issues/135368)); until [#135369](https://github.com/NousResearch/hermes-agent/pull/135369) lands, the plugin binds the current profile's scope with Hermes's own `agent.secret_scope` helpers around its calls, the same scope `_profile_scoped` RPCs bind. It does nothing when a scope is already active or multiplexing is off.
+- **Credentials:** never read directly, and the plugin no longer binds a secret scope of its own (versions up to 1.0.1 did, as a workaround). Known limitation until [hermes-agent#135369](https://github.com/NousResearch/hermes-agent/pull/135369) lands: on a `hermes serve` that hosts several profiles, the Desktop's `image.generate` RPC runs without a profile secret scope ([#135368](https://github.com/NousResearch/hermes-agent/issues/135368)), so Edit profile → Generate shows "No image model available". Single-profile setups and chat turns keep working.
 - No background processes, shell commands or telemetry.
 
 ## Development
