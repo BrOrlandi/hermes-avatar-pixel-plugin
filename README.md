@@ -2,6 +2,8 @@
 
 A [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugin that gives every agent (profile) a pixel art avatar, all drawn in the same style.
 
+<a href="https://hermesagent.com/marketplace/avatar-pixel"><img src="docs/hermes.png" width="20" height="20" align="top" alt="Hermes"></a> **[Native Hermes plugin, available on the Hermes Marketplace](https://hermesagent.com/marketplace/avatar-pixel)**
+
 - **Hermes Desktop:** *Edit profile → Generate* (also when creating a bot) returns a transparent pixel art sprite instead of the generic robot face.
 - **Agents:** the `agent_avatar` tool lets an agent draw the avatar of any profile, show it to you, and install it once you approve.
 - **Everything else is untouched:** any other image request passes straight through to the delegate backend (`openai-codex` by default), so `image_generate` keeps working as before.
